@@ -1,0 +1,25 @@
+{
+  "name": "contractwatch-action",
+  "version": "1.0.0",
+  "description": "Detect breaking JSON API schema changes in pull requests and fail CI with a clean Markdown diff table.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/action.test.mjs",
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "github-action",
+    "api",
+    "json-schema",
+    "contract-testing",
+    "breaking-changes",
+    "ci",
+    "contractwatch"
+  ],
+  "author": "ContractWatch (https://contractwatch.iafri.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

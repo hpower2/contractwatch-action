@@ -1,0 +1,35 @@
+name: Demo — Catch Breaking API Schema Change
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo-breaking-catch:
+    name: Catch user_id -> userId rename & email null regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Start mock API server with breaking PR payload
+        run: |
+          node -e "
+            const http = require('node:http');
+            const fs = require('node:fs');
+            const payload = fs.readFileSync('examples/mock-api-breaking.json', 'utf8');
+            http.createServer((req, res) => {
+              res.writeHead(200, { 'Content-Type': 'application/json' });
+              res.end(payload);
+            }).listen(8787, '127.0.0.1', () => {
+              console.log('Mock breaking API listening on http://127.0.0.1:8787/api/users');
+            });
+          " &
+          sleep 1
+
+      - name: Run ContractWatch Schema Diff (expected to fail CI!)
+        id: contractwatch
+        uses: ./
+        with:
+          endpoint-url: http://127.0.0.1:8787/api/users
+          baseline-schema: examples/baseline.json
+          fail-on-breaking: 'true'

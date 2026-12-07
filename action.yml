@@ -1,0 +1,39 @@
+name: 'ContractWatch API Schema Diff'
+description: 'Detect breaking JSON API schema changes in pull requests and fail CI with a Markdown diff table.'
+author: 'ContractWatch'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  endpoint-url:
+    description: 'Live HTTP(S) JSON API endpoint URL to fetch and validate against the baseline schema.'
+    required: true
+  baseline-schema:
+    description: 'Path to the committed JSON baseline schema (or raw JSON response snapshot).'
+    required: false
+    default: '.contractwatch/schema.json'
+  headers-json:
+    description: 'Optional JSON object of HTTP headers to send with the request (e.g. Authorization).'
+    required: false
+    default: '{}'
+  fail-on-breaking:
+    description: 'Fail the workflow step with exit code 1 when one or more breaking schema changes are detected.'
+    required: false
+    default: 'true'
+  contractwatch-api-key:
+    description: 'Optional ContractWatch API key to also post this CI run to https://contractwatch.iafri.com for 24/7 monitoring and Slack/Telegram alerts.'
+    required: false
+    default: ''
+
+outputs:
+  breaking-changes-count:
+    description: 'Total number of breaking schema changes detected.'
+  diff-summary:
+    description: 'Human-readable Markdown summary of detected schema changes.'
+  inferred-schema-json:
+    description: 'Compact JSON string of the recursive schema inferred from the live endpoint response.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.js'

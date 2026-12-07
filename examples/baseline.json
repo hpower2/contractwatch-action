@@ -1,0 +1,11 @@
+{
+  "user_id": "usr_9f82a1",
+  "email": "ada@example.com",
+  "plan": "pro",
+  "is_active": true,
+  "roles": ["admin", "billing"],
+  "profile": {
+    "display_name": "Ada Lovelace",
+    "avatar_url": "https://cdn.example.com/avatars/ada.png"
+  }
+}
