@@ -130,3 +130,11 @@ GitHub Actions catches breaking changes **during PRs** — but third-party APIs,
 - **Team (`$49/mo`)** — Multi-environment monitoring, custom auth headers, and team alert routing
 
 👉 **Start monitoring in 60 seconds at [https://contractwatch.iafri.com](https://contractwatch.iafri.com)**
+
+> ### ⚡ Want Us to Set It Up For You? ($99 One-Time, 48h Turnaround)
+>
+> Short on time? Our DevOps engineers will wire up **ContractWatch** (CI GitHub Actions + 24/7 production schema monitors + Slack/Telegram alerts) across your endpoints in **48 hours** — flat **$99 one-time**, no recurring retainer.
+>
+> 👉 **[Book Done-For-You 48h DevOps Setup ($99 One-Time) →](https://buy.polar.sh/polar_cl_NjxrKoFblWIMzqxBlFrS8RYIvROCGjeLB8Ucl0xbbIF)**
+>
+> _Service Status: [All Systems Operational](https://status.iafri.com)_
